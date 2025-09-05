@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: gateway-service
+  profiles:
+    active: dev
+
+server:
+  port: ${port:8000}
+  tomcat:
+    uri-encoding: UTF-8
+    max-swallow-size: -1
+
+#  banner:
+#    location: classpath:banner/banner.txt
+#    image:
+#      location: banner/cat.png
+
+# 配置日志级别
+logging:
+  level:
+    root: info
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/*.xml
+  global-config:
+    db-config:
+      id-type: assign_id
+    banner: false

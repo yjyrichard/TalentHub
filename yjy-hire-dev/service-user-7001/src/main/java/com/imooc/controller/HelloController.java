@@ -1,41 +1,38 @@
-//
-////	此资源由 58学课资源站 收集整理
-////	想要获取完整课件资料 请访问：58xueke.com
-////	百万资源 畅享学习
-//package com.imooc.controller;
-//
-//import com.imooc.grace.result.GraceJSONResult;
-//import com.imooc.grace.result.IMOOCJSONResult;
-//import com.imooc.grace.result.ResponseStatusEnum;
-//import com.imooc.pojo.test.Stu;
-//import com.imooc.service.StuService;
-//import lombok.extern.slf4j.Slf4j;
-//import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.web.bind.annotation.GetMapping;
-//import org.springframework.web.bind.annotation.RequestMapping;
-//import org.springframework.web.bind.annotation.RestController;
-//
-//@RestController
-//@RequestMapping("u")
-//@Slf4j
-//public class HelloController {
-//
-//    @Autowired
-//    private StuService stuService;
-//
-//    @GetMapping("stu")
-//    public Object stu() {
-//
-//        com.imooc.pojo.Stu stu = new com.imooc.pojo.Stu();
-////        stu.setId("1001");
-//        stu.setAge(18);
-//        stu.setName("YJY");
-//
-//        stuService.save(stu);
-//
-//        return "OK";
-//    }
-//
+
+package com.imooc.controller;
+
+import com.imooc.grace.result.GraceJSONResult;
+import com.imooc.grace.result.IMOOCJSONResult;
+import com.imooc.grace.result.ResponseStatusEnum;
+import com.imooc.pojo.test.Stu;
+import com.imooc.service.StuService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("u")
+@Slf4j
+public class HelloController {
+
+    @Autowired
+    private StuService stuService;
+
+    @GetMapping("stu")
+    public Object stu() {
+
+        Stu stu = new Stu();
+//        stu.setId(9999);
+        stu.setAge(18);
+        stu.setName("YJY");
+
+        stuService.save(stu);
+
+        return "OK";
+    }
+
 //    @GetMapping("hello")
 //    public Object hello() {
 //
@@ -49,7 +46,7 @@
 //
 //        return "Hello UserService~~~";
 //    }
-//
+
 //    @GetMapping("hello2")
 //    public IMOOCJSONResult hello2() {
 //        Stu stu = new Stu(1001, "imooc", 18);
@@ -71,4 +68,4 @@
 ////        return IMOOCJSONResult.errorMap(map)
 //        return GraceJSONResult.errorCustom(ResponseStatusEnum.SYSTEM_IO);
 //    }
-//}
+}

@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: company-service # 这个是你的微服务在Nacos中的Data ID前缀
+  cloud:
+    nacos:
+      config:
+        # 你的Nacos服务器IP和端口
+        # 注意！这里要用你对外映射的端口 14888
+        server-addr: 111.170.33.18:14888
+        # 文件扩展名
+        file-extension: yml
+        namespace: hire-dev
+        group: dev
+      discovery:
+        # Nacos的服务注册发现中心地址，和config可以一样
+        server-addr: 111.170.33.18:14888

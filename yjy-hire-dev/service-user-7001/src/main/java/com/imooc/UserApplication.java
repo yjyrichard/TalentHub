@@ -4,14 +4,18 @@
 //	百万资源 畅享学习
 package com.imooc;
 
+import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 @SpringBootApplication
-public class Application {
+@MapperScan(basePackages = "com.imooc.mapper")
+@EnableDiscoveryClient // 开启注册中心的服务注册和发现功能
+public class UserApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(Application.class, args);
+        SpringApplication.run(UserApplication.class, args);
     }
 
 }

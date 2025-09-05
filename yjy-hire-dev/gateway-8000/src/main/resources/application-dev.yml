@@ -1,0 +1,35 @@
+spring:
+  datasource:                                     # 数据源的相关配置
+    type: com.zaxxer.hikari.HikariDataSource      # 数据源的类型，可以更改为其他的数据源配置，比如druid
+    driver-class-name: com.mysql.cj.jdbc.Driver      # mysql/MariaDB 的数据库驱动类名称
+    url: jdbc:mysql://111.170.33.18:41033/imooc-hire-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: v7J4dKuFoDtdsEeuI40mCw==
+    hikari:
+      connection-timeout: 30000               # 等待连接池分配连接的最大时间（毫秒），超过这个时长还没有可用的连接，则会抛出SQLException
+      minimum-idle: 5                         # 最小连接数
+      maximum-pool-size: 20                   # 最大连接数
+      auto-commit: true                       # 自动提交
+      idle-timeout: 600000                    # 连接超时的最大时长（毫秒），超时则会被释放（retired）
+      pool-name: DataSourceHikariCP           # 连接池的名字
+      max-lifetime: 18000000                  # 连接池的最大生命时长（毫秒），超时则会被释放（retired）
+      connection-test-query: SELECT 1
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true  # 动态路由，从注册中心根据微服务的名字获得目标节点的地址
+      routes: #  路由规则（数组）
+        - id: userRoute  # 每一项都有一个唯一的id编号，可以自定义
+          uri: lb://user-service   # lb=负载均衡，会动态寻址
+          # uri: http://xxxxxxxxx:xxxx
+          predicates:   # 匹配断言，符合条件则放行(可以模糊匹配，或者精确匹配到某个具体的端口和名称)
+            - Path=/u/**
+        - id: companyRoute  # 每一项都有一个唯一的id编号，可以自定义
+          uri: lb://company-service   # lb=负载均衡，会动态寻址
+          # uri: http://xxxxxxxxx:xxxx
+          predicates: # 匹配断言，符合条件则放行(可以模糊匹配，或者精确匹配到某个具体的端口和名称)
+            - Path=/c/**
+
+
