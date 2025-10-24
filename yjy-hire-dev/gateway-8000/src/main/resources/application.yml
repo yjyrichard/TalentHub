@@ -3,6 +3,14 @@ spring:
     name: gateway-service
   profiles:
     active: dev
+  # 禁用 Nacos Config (本地开发使用本地配置文件)
+  # 保留 Nacos Discovery (服务注册和发现)
+  cloud:
+    nacos:
+      config:
+        enabled: false  # 禁用 Nacos 配置中心，避免连接错误
+      discovery:
+        server-addr: 111.170.33.18:14888  # 服务发现地址
 
 server:
   port: ${port:8000}
@@ -26,3 +34,8 @@ mybatis-plus:
     db-config:
       id-type: assign_id
     banner: false
+
+blackIP:
+  continueCounts: ${counts:3}    # ip连续请求的次数
+  timeInterval: ${interval:20}    # ip判断的时间间隔，单位：秒
+  limitTimes: ${times:30}         # 限制的时间，单位：秒

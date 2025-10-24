@@ -1,6 +1,8 @@
 package com.imooc.pojo.test;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * @Classname stu
@@ -9,6 +11,8 @@ import lombok.Data;
  * @Created by YangJiaYu
  */
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Stu {
     private int id;
     private String name;

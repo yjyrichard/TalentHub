@@ -14,3 +14,68 @@ spring:
       pool-name: DataSourceHikariCP           # 连接池的名字
       max-lifetime: 18000000                  # 连接池的最大生命时长（毫秒），超时则会被释放（retired）
       connection-test-query: SELECT 1
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: http://111.170.33.18:14888
+
+  # Spring MVC 配置（确保Swagger静态资源可访问）
+
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+# 短信服务配置
+sms:
+  # 是否启用短信服务
+  enabled: true
+
+  # 短信服务提供商：LOCAL_CONSOLE（本地控制台）、TENCENT（腾讯云）、ALIYUN（阿里云）
+  provider: LOCAL_CONSOLE
+
+  # 是否启用模拟模式（开发环境建议开启）
+  mock-mode: true
+
+  # 短信签名
+  sign-name: JYJ招聘
+
+  # 每日发送限制（同一手机号）
+  daily-limit: 10
+
+  # 验证码有效期（分钟）
+  code-expire-minutes: 5
+
+  # 重发间隔（秒）
+  resend-interval-seconds: 60
+
+  # 最大重试次数
+  max-retry-count: 3
+
+  # 是否记录短信日志
+  log-enabled: true
+
+  # 是否异步发送
+  async-send: false
+
+  # 控制台输出配置（仅在 provider=LOCAL_CONSOLE 时生效）
+  console:
+    # 是否使用彩色输出
+    color-enabled: true
+    # 是否显示边框
+    border-enabled: true
+    # 是否显示时间戳
+    timestamp-enabled: true
+    # 输出格式：SIMPLE（简单）、DETAILED（详细）、JSON
+    output-format: DETAILED
+
+# Knife4j/Swagger配置
+knife4j:
+  # 是否启用增强模式
+  enable: true
+  # 是否启用生产环境保护（开发环境设为false）
+  production: false
+  # 基础认证配置（可选）
+  basic:
+    enable: false
+
+

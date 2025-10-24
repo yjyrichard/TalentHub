@@ -8,10 +8,12 @@ import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+import org.springframework.context.annotation.PropertySource;
 
 @SpringBootApplication
 @MapperScan(basePackages = "com.imooc.mapper")
 @EnableDiscoveryClient // 开启注册中心的服务注册和发现功能
+@PropertySource("classpath:jwt.properties")  // 本地开发加载 JWT 配置
 public class CompanyApplication {
 
     public static void main(String[] args) {

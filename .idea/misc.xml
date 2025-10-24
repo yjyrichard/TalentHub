@@ -6,10 +6,11 @@
       <list>
         <option value="$PROJECT_DIR$/yjy-hire-dev/pom.xml" />
         <option value="$PROJECT_DIR$/yjy-hire-dev/gateway-8000/pom.xml" />
+        <option value="$PROJECT_DIR$/yjy-hire-dev/auth-service-8111/pom.xml" />
       </list>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_17" default="true" project-jdk-name="17 (4)" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_8" project-jdk-name="corretto-1.8" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />
   </component>
 </project>
