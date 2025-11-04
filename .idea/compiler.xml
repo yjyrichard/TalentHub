@@ -7,7 +7,10 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="server-resource-4001" />
         <module name="service-company-6001" />
+        <module name="Rabbit-producer" />
+        <module name="Rabbit-consumer" />
         <module name="hire-api" />
         <module name="auth-service-8111" />
         <module name="hire-pojo" />
@@ -20,11 +23,14 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="Rabbit-consumer" options="-parameters" />
+      <module name="Rabbit-producer" options="-parameters" />
       <module name="auth-service-8111" options="-parameters" />
       <module name="gateway-8000" options="-parameters" />
       <module name="hire-api" options="-parameters" />
       <module name="hire-common" options="-parameters" />
       <module name="hire-pojo" options="-parameters" />
+      <module name="server-resource-4001" options="-parameters" />
       <module name="service-company-6001" options="-parameters" />
       <module name="service-user-7001" options="-parameters" />
       <module name="yjy-hire-dev" options="-parameters" />

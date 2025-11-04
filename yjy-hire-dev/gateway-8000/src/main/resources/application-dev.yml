@@ -2,7 +2,7 @@ spring:
   datasource:                                     # 数据源的相关配置
     type: com.zaxxer.hikari.HikariDataSource      # 数据源的类型，可以更改为其他的数据源配置，比如druid
     driver-class-name: com.mysql.cj.jdbc.Driver      # mysql/MariaDB 的数据库驱动类名称
-    url: jdbc:mysql://111.170.33.18:41033/imooc-hire-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    url: jdbc:mysql://106.12.119.34:3306/imooc-hire-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: root
     password: v7J4dKuFoDtdsEeuI40mCw==
     hikari:
@@ -15,8 +15,8 @@ spring:
       max-lifetime: 18000000                  # 连接池的最大生命时长（毫秒），超时则会被释放（retired）
       connection-test-query: SELECT 1
   redis:
-    host: 111.170.33.18
-    port: 21559
+    host: 106.12.119.34
+    port: 6379
     database: 0
     password: RuKcLZ2eWske9eGFNV8FVg==
     timeout: 10000  # 连接超时时间（毫秒）
@@ -32,22 +32,28 @@ spring:
     gateway:
       discovery:
         locator:
-          enabled: true  # 动态路由，从注册中心根据微服务的名字获得目标节点的地址
+          enabled: false  # 禁用动态路由（因为禁用了服务注册中心）
       routes: #  路由规则（数组）
         - id: userRoute  # 每一项都有一个唯一的id编号，可以自定义
-          uri: lb://user-service   # lb=负载均衡，会动态寻址
-          # uri: http://xxxxxxxxx:xxxx
+          uri: http://localhost:7001   # 直接指定服务地址
+          # uri: lb://user-service   # lb=负载均衡，会动态寻址（需要Nacos）
           predicates:   # 匹配断言，符合条件则放行(可以模糊匹配，或者精确匹配到某个具体的端口和名称)
             - Path=/u/**,/admininfo/**
         - id: companyRoute  # 每一项都有一个唯一的id编号，可以自定义
-          uri: lb://company-service   # lb=负载均衡，会动态寻址
-          # uri: http://xxxxxxxxx:xxxx
+          uri: http://localhost:6001   # 直接指定服务地址
+          # uri: lb://company-service   # lb=负载均衡，会动态寻址（需要Nacos）
           predicates: # 匹配断言，符合条件则放行(可以模糊匹配，或者精确匹配到某个具体的端口和名称)
             - Path=/c/**
         - id: authRoute
-          uri: lb://auth-service
+          uri: http://localhost:8111   # 直接指定服务地址
+          # uri: lb://auth-service   # lb=负载均衡，会动态寻址（需要Nacos）
           predicates:
             - Path=/a/**,/passport/**,/saas/**,/admin/**
+        - id: resourceRoute
+          uri: http://localhost:4001   # 直接指定服务地址
+          # uri: lb://resource-service   # lb=负载均衡，会动态寻址（需要Nacos）
+          predicates:
+            - Path=/r/**,
 #      globalcors:
 #        cors-configurations:
 #          '[/**]':

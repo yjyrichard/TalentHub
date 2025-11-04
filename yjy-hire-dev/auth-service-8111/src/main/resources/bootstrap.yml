@@ -7,7 +7,7 @@ spring:
 #      config:
 #        # 你的Nacos服务器IP和端口
 #        # 注意！这里要用你对外映射的端口 14888
-#        server-addr: 111.170.33.18:14888
+#        server-addr: 106.12.119.34:14888
 #        # 文件扩展名
 #        file-extension: yml
 #        namespace: hire-dev
@@ -16,7 +16,7 @@ spring:
 #        shared-configs:
 #          - data-id: jwt_config.yml
 #            refresh: true
-      # ========== 服务发现 (保留，用于微服务注册和发现) ==========
-      discovery:
-        # Nacos的服务注册发现中心地址，和config可以一样
-        server-addr: 111.170.33.18:14888
+      # ========== 服务发现 (已禁用) ==========
+#      discovery:
+#        # Nacos的服务注册发现中心地址，和config可以一样
+#        server-addr: 106.12.119.34:14888

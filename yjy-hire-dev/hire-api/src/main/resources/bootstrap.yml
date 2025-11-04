@@ -2,10 +2,11 @@ spring:
   cloud:
     nacos:
       config:
-        server-addr: 111.170.33.18:14888
-        file-extension: yml
-        # 本配置可以追加多个nacos的配置文件，如此亏加载多个dataid进行配置的共享
-        extension-configs:
-          - data-id: jwt_config.yml
-            group: DEFAULT_GROUP
-            refresh: true   # 动态刷新配置
+        enabled: false  # 禁用 Nacos 配置中心
+#        server-addr: 106.12.119.34:14888
+#        file-extension: yml
+#        # 本配置可以追加多个nacos的配置文件，如此亏加载多个dataid进行配置的共享
+#        extension-configs:
+#          - data-id: jwt_config.yml
+#            group: DEFAULT_GROUP
+#            refresh: true   # 动态刷新配置

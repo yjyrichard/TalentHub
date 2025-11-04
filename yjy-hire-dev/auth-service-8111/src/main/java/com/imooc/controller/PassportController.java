@@ -5,19 +5,28 @@
 package com.imooc.controller;
 
 import com.google.gson.Gson;
+import com.imooc.api.mq.RabbitMQSMSConfig;
 import com.imooc.base.BaseInfoProperties;
 import com.imooc.grace.result.GraceJSONResult;
 import com.imooc.grace.result.ResponseStatusEnum;
 import com.imooc.pojo.Users;
 import com.imooc.pojo.bo.RegistLoginBO;
+import com.imooc.pojo.mq.SMSContentQO;
 import com.imooc.pojo.vo.UsersVO;
 import com.imooc.service.UsersService;
+import com.imooc.utils.GsonUtils;
 import com.imooc.utils.IPUtil;
 import com.imooc.utils.JWTUtils;
 //import com.imooc.utils.SMSUtils;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.amqp.AmqpException;
+import org.springframework.amqp.core.Message;
+import org.springframework.amqp.core.MessagePostProcessor;
+import org.springframework.amqp.core.ReturnedMessage;
+import org.springframework.amqp.rabbit.connection.CorrelationData;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -28,6 +37,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
+
+import static com.imooc.api.mq.RabbitMQSMSConfig.ROUTING_KEY_SMS_SEND_LOGIN;
 
 /**
  * 通行证 作为给APP端使用
@@ -45,6 +56,9 @@ public class PassportController extends BaseInfoProperties {
 
     @Autowired
     private UsersService usersService;
+
+    @Autowired
+    private RabbitTemplate rabbitTemplate;
 
     @PostMapping("getSMSCode")
     public GraceJSONResult getSMSCode(String mobile,
@@ -78,6 +92,68 @@ public class PassportController extends BaseInfoProperties {
 
         String code = (int)((Math.random() * 9 + 1) * 100000) + "";
 //        smsUtils.sendSMS(mobile, code);
+
+        // 使用消息队列异步解耦发送短信
+        SMSContentQO smsContentQO = new SMSContentQO();
+        smsContentQO.setMobile(mobile);
+        smsContentQO.setContent(code);
+
+        // 定义confirm回调
+        rabbitTemplate.setConfirmCallback(new RabbitTemplate.ConfirmCallback() {
+            /**
+             * 回调函数
+             * @param correlationData 相关性数据
+             * @param ack 交换机是否成功接收到消息，true : 成功
+             * @param cause 失败的原因
+             */
+            @Override
+            public void confirm(CorrelationData correlationData, boolean ack, String cause) {
+                log.info("进入confirm");
+                log.info("correlationData: {}", correlationData.getId());
+                if (ack) {
+                    log.info("交换机成功接收到消息~{}",cause);
+                }else{
+                    log.info("交换机成接收到消息失败~ 失败原因：{}",cause);
+                }
+
+            }
+        });
+
+        // 定义return 回调  测试：改掉路由key 匹配不到队列
+        rabbitTemplate.setReturnsCallback(new RabbitTemplate.ReturnsCallback() {
+            @Override
+            public void returnedMessage(ReturnedMessage returnedMessage) {
+                log.info("进入return");
+                log.info(returnedMessage.toString());
+            }
+        });
+
+//        for (int i = 0; i < 10; i++) { //连续向队列发送10条
+//            rabbitTemplate.convertAndSend(RabbitMQSMSConfig.SMS_EXCHANGE
+//                    , ROUTING_KEY_SMS_SEND_LOGIN,
+//                    GsonUtils.object2String(smsContentQO),
+//                    new CorrelationData(UUID.randomUUID().toString()));
+//        }
+
+        // MessagePostProcessor messagePostProcessor
+        // 消息处理的类对象 （对当前需要的超时ttl进行参数属性的设置）
+//        MessagePostProcessor processor = new MessagePostProcessor() {
+//            @Override
+//            public Message postProcessMessage(Message message) throws AmqpException {
+//                message.getMessageProperties().setExpiration(String.valueOf(10*1000));
+//                return message;
+//            }
+//        };
+        rabbitTemplate.convertAndSend(RabbitMQSMSConfig.SMS_EXCHANGE
+                , ROUTING_KEY_SMS_SEND_LOGIN,
+                GsonUtils.object2String(smsContentQO),
+//                processor,
+                message -> {
+                    message.getMessageProperties().setExpiration(String.valueOf(10*1000));
+                    return message;
+                },
+                new CorrelationData(UUID.randomUUID().toString()));
+
         log.info("验证码为：{}", code); //本地查看
 
         // 把验证码存入到redis，用于后续的注册登录进行校验

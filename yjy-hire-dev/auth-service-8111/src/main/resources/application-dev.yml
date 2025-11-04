@@ -2,7 +2,7 @@ spring:
   datasource:                                     # 数据源的相关配置
     type: com.zaxxer.hikari.HikariDataSource      # 数据源的类型，可以更改为其他的数据源配置，比如druid
     driver-class-name: com.mysql.cj.jdbc.Driver      # mysql/MariaDB 的数据库驱动类名称
-    url: jdbc:mysql://111.170.33.18:41033/imooc-hire-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    url: jdbc:mysql://106.12.119.34:3306/imooc-hire-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: root
     password: v7J4dKuFoDtdsEeuI40mCw==
     hikari:
@@ -14,8 +14,29 @@ spring:
       pool-name: DataSourceHikariCP           # 连接池的名字
       max-lifetime: 18000000                  # 连接池的最大生命时长（毫秒），超时则会被释放（retired）
       connection-test-query: SELECT 1
+#  cloud:
+#    nacos:
+#      discovery:
+#        server-addr: ${spring.cloud.nacos.server-addr}
   redis:
-    host: 111.170.33.18
-    port: 21559
+    host: 106.12.119.34
+    port: 6379
     database: 0
     password: RuKcLZ2eWske9eGFNV8FVg==
+
+  rabbitmq:
+    host: 106.12.119.34
+    port: 5672
+    virtual-host: /
+    username: admin
+    password: admin
+    publisher-confirm-type: correlated # 回接收到响应的回调方法
+    publisher-returns: true
+
+#    publisher-returns: true
+#      ConnectionFactory factory = new ConnectionFactory();
+#      factory.setHost("106.12.119.34");
+#      factory.setPort(46051);
+#      factory.setVirtualHost("/");
+#      factory.setUsername("admin");
+#      factory.setPassword("admin");

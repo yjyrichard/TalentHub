@@ -22,6 +22,9 @@
         <module>service-user-7001</module>
         <module>service-company-6001</module>
         <module>gateway-8000</module>
+        <module>Rabbit-producer</module>
+        <module>Rabbit-consumer</module>
+        <module>server-resource-4001</module>
     </modules>
 
     <!--
